@@ -1,0 +1,125 @@
+// Problem 1c-f
+
+load_file("stdrun.hoc")
+
+numcmpt = 1001
+Ltot    = 100000 // axon length (um) = 10 cm
+Ri      = 200 // axial resistivity (ohm*cm)
+Rm      = 20000 // membrane resistance (ohm*cm^2)
+Cmem    = 1 // membrane capacitance (uF/cm^2)
+vrest   = -70 // mV
+sigma   = 0.3 // extracellular conductivity (S/m)
+delay   = 5 // ms
+dur     = 0.1 // ms
+
+dt           = 0.001
+steps_per_ms = 1000 // keeps dt = 0.001 (default would reset it)
+tstop        = 5.1
+v_init       = vrest
+
+create axon[numcmpt]
+for i = 0, numcmpt-1 {
+    axon[i] {
+        nseg = 1
+        L    = Ltot/numcmpt
+        Ra   = Ri
+        cm   = Cmem
+        insert pas
+        g_pas = 1/Rm // S/cm^2
+        e_pas = vrest
+        insert extracellular
+    }
+}
+for i = 1, numcmpt-1 {
+    connect axon[i](0), axon[i-1](1)
+}
+
+objref vlist
+obfunc recallv() { localobj tmplist, tmpvec
+    tmplist = new List()
+    forall {
+        tmpvec = new Vector()
+        tmpvec.record(&v(0.5))
+        tmplist.append(tmpvec)
+    }
+    return tmplist
+}
+vlist = recallv()
+
+objref trec
+trec = new Vector()
+trec.record(&t)
+
+objref tvec, vevec[numcmpt]
+tvec = new Vector()
+tvec.append(0, delay, delay, delay+dur, delay+dur, 1e9)
+
+proc runsim() { local i, xcm, rm, ve
+    for i = 0, numcmpt-1 {
+        axon[i].diam = $1
+        xcm = ((i + 0.5)*Ltot/numcmpt - Ltot/2) * 1e-4 // cmpt center (cm)
+        rm  = sqrt(xcm^2 + $2^2) * 1e-2 // distance (m)
+        ve  = $3 / (4*PI*sigma*rm) // mA/S = mV
+        vevec[i] = new Vector()
+        vevec[i].append(0, 0, ve, ve, 0, 0)
+        vevec[i].play(&axon[i].e_extracellular(0.5), tvec, 1)
+    }
+    run()
+}
+
+proc savevm() { local i, imid  localobj f, tv, vend
+    vend = new Vector(numcmpt)
+    f = new File()
+    f.wopen($s1)
+    for i = 0, numcmpt-1 {
+        tv = vlist.object(i)
+        vend.x[i] = tv.x[tv.size()-1]
+        f.printf("%g\n", vend.x[i])
+    }
+    f.close()
+
+    imid = (numcmpt-1)/2
+    tv = vlist.object(imid)
+    f.wopen($s2)
+    for i = 0, trec.size()-1 {
+        f.printf("%g\t%g\n", trec.x[i], tv.x[i])
+    }
+    f.close()
+
+    printf("Max Vm = %.4f mV at cmpt %d\n", vend.max(), vend.max_ind())
+    printf("Min Vm = %.4f mV at cmpt %d\n", vend.min(), vend.min_ind())
+}
+
+// Part C
+runsim(1.2, 0.25, -6)
+savevm("vm_partc_d1.2_h0.25.txt", "vmt_partc_d1.2_h0.25.txt")
+
+// Part D
+runsim(12, 0.25, -6)
+savevm("vm_partd_d12_h0.25.txt", "vmt_partd_d12_h0.25.txt")
+
+// Part E
+objref dvec, hvec, fe, tv
+dvec = new Vector()
+dvec.append(1.2, 6, 12) // um
+hvec = new Vector()
+hvec.append(0.1, 0.15, 0.2, 0.25, 0.35) // cm
+fe = new File()
+fe.wopen("vmax_parte.txt")
+for i = 0, dvec.size()-1 {
+    for j = 0, hvec.size()-1 {
+        runsim(dvec.x[i], hvec.x[j], -6)
+        vmx = -1e9
+        for k = 0, numcmpt-1 {
+            tv = vlist.object(k)
+            if (tv.x[tv.size()-1] > vmx) { vmx = tv.x[tv.size()-1] }
+        }
+        fe.printf("%g\t%g\t%g\n", dvec.x[i], hvec.x[j], vmx)
+        printf("d = %g um, h = %g cm: max Vm = %.4f mV\n", dvec.x[i], hvec.x[j], vmx)
+    }
+}
+fe.close()
+
+// Part F
+runsim(1.2, 0.25, 6)
+savevm("vm_partf_d1.2_h0.25.txt", "vmt_partf_d1.2_h0.25.txt")
