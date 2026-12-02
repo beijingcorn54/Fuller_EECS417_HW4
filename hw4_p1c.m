@@ -1,26 +1,27 @@
 % Problem 1c
+% Bc matlab is more comfortable than neuron for me to use for graphing
 clear; close all; clc;
 
 %% Parameters
-I0    = -6e-3; % stim current (A)
-h     = 0.25; % electrode-axon distance (cm)
+I0 = -6e-3; % stim current (A)
+h = 0.25; % electrode-axon distance (cm)
 sigma = 0.3e-2; % extracellular conductivity (S/cm)
-L     = 10; % axon length (cm)
-N     = 1001; % # compartments
-d     = 1.2e-4; % diameter (cm)
-Ri    = 200; % axial resistivity (ohm*cm)
-Cm    = 1e-6; % membrane capacitance (F/cm^2)
+L = 10; % axon length (cm)
+N = 1001; % # compartments
+d = 1.2e-4; % diameter (cm)
+Ri = 200; % axial resistivity (ohm*cm)
+Cm = 1e-6; % membrane capacitance (F/cm^2)
 Vrest = -70; % mV
-PW    = 0.1; % pulse width (ms)
+PW = 0.1; % pulse width (ms)
 
 %% Load NEURON output
-Vm  = readmatrix('vm_partc_d1.2_h0.25.txt'); % mV at t = 5.1 ms
+Vm = readmatrix('vm_partc_d1.2_h0.25.txt'); % mV at t = 5.1 ms
 VmT = readmatrix('vmt_partc_d1.2_h0.25.txt'); % [t, Vm] at x = 0
-Vm  = Vm';
+Vm = Vm';
 
 %% Compartment centers
 dx = L/N;
-x  = -L/2 + dx*((0:N-1) + 0.5); % cm
+x = -L/2 + dx*((0:N-1) + 0.5); % cm
 
 %% Activating function
 Ve = I0 ./ (4*pi*sigma*sqrt(x.^2 + h^2)) * 1e3; % mV
