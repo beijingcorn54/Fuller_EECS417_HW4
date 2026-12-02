@@ -1,17 +1,19 @@
 % Problem 1f
+% Bc matlab is more comfortable than neuron for me to use for graphing
+
 clear; close all; clc;
 
 %% Parameters
-h     = 0.25; % cm
+h = 0.25; % cm
 sigma = 0.3e-2; % S/cm
-L     = 10; % cm
-N     = 1001; % # compartments
-d     = 1.2e-4; % cm
-Ri    = 200; % ohm*cm
-Cm    = 1e-6; % F/cm^2
+L = 10; % cm
+N = 1001; % # compartments
+d = 1.2e-4; % cm
+Ri = 200; % ohm*cm
+Cm = 1e-6; % F/cm^2
 Vrest = -70; % mV
-Ic    = -6e-3; % cathodic (A)
-Ia    = 6e-3; % anodic (A)
+Ic = -6e-3; % cathodic (A)
+Ia = 6e-3; % anodic (A)
 
 %% Load NEURON output
 Vm_c = readmatrix('vm_partc_d1.2_h0.25.txt')'; % cathodic
@@ -19,10 +21,10 @@ Vm_a = readmatrix('vm_partf_d1.2_h0.25.txt')'; % anodic
 
 %% Compartment centers
 dx = L/N;
-x  = -L/2 + dx*((0:N-1) + 0.5); % cm
+x = -L/2 + dx*((0:N-1) + 0.5); % cm
 
 %% Extracellular potential
-r    = sqrt(x.^2 + h^2);
+r = sqrt(x.^2 + h^2);
 Ve_c = Ic ./ (4*pi*sigma*r) * 1e3; % mV
 Ve_a = Ia ./ (4*pi*sigma*r) * 1e3; % mV
 
@@ -54,18 +56,18 @@ for n = 1:N-1
     end
 end
 
-fprintf('Cathodic (-6 mA):\n');
-fprintf('  Ve(0) = %.1f mV\n', Ve_c((N+1)/2));
-fprintf('  max f = %.3f mV/ms at x = %.3f cm\n', fmax_c, x(if_c));
-fprintf('  max Vm = %.4f mV (dVm = %+.4f) at x = %.3f cm\n', Vmax_c, Vmax_c - Vrest, x(iv_c));
-fprintf('  Vm(0) = %.4f mV\n', Vm_c((N+1)/2));
-fprintf('Anodic (+6 mA):\n');
-fprintf('  Ve(0) = %.1f mV\n', Ve_a((N+1)/2));
-fprintf('  max f = %.3f mV/ms at x = +/-%.3f cm\n', fmax_a, abs(x(if_a)));
-fprintf('  max Vm = %.4f mV (dVm = %+.4f) at x = +/-%.3f cm\n', Vmax_a, Vmax_a - Vrest, abs(x(iv_a)));
-fprintf('  Vm(0) = %.4f mV\n', Vm_a((N+1)/2));
-fprintf('f = 0 at x = %.3f, %.3f cm (both cases)\n', xz(1), xz(2));
-fprintf('Ratio max f (cathodic/anodic) = %.2f\n', fmax_c/fmax_a);
+disp('Cathodic (-6 mA):\n');
+disp('  Ve(0) = %.1f mV\n', Ve_c((N+1)/2));
+disp('  max f = %.3f mV/ms at x = %.3f cm\n', fmax_c, x(if_c));
+disp('  max Vm = %.4f mV (dVm = %+.4f) at x = %.3f cm\n', Vmax_c, Vmax_c - Vrest, x(iv_c));
+disp('  Vm(0) = %.4f mV\n', Vm_c((N+1)/2));
+disp('Anodic (+6 mA):\n');
+disp('  Ve(0) = %.1f mV\n', Ve_a((N+1)/2));
+disp('  max f = %.3f mV/ms at x = +/-%.3f cm\n', fmax_a, abs(x(if_a)));
+disp('  max Vm = %.4f mV (dVm = %+.4f) at x = +/-%.3f cm\n', Vmax_a, Vmax_a - Vrest, abs(x(iv_a)));
+disp('  Vm(0) = %.4f mV\n', Vm_a((N+1)/2));
+disp('f = 0 at x = %.3f, %.3f cm (both cases)\n', xz(1), xz(2));
+disp('Ratio max f (cathodic/anodic) = %.2f\n', fmax_c/fmax_a);
 
 %% Plot
 fig = figure('Color','w', 'Position',[100 100 850 900]);
