@@ -1,18 +1,19 @@
 % Problem 1d
+% Bc matlab is more comfortable than neuron for me to use for graphing
 clear; close all; clc;
 
 %% Parameters
-I0    = -6e-3; % A
-h     = 0.25; % cm
+I0 = -6e-3; % A
+h = 0.25; % cm
 sigma = 0.3e-2; % S/cm
-L     = 10; % cm
-N     = 1001; % # compartments
-Ri    = 200; % ohm*cm
-Cm    = 1e-6; % F/cm^2
+L = 10; % cm
+N = 1001; % # compartments
+Ri = 200; % ohm*cm
+Cm = 1e-6; % F/cm^2
 Vrest = -70; % mV
-PW    = 0.1; % ms
-d1    = 1.2; % um
-d2    = 12; % um
+PW = 0.1; % ms
+d1 = 1.2; % um
+d2 = 12; % um
 
 %% Load NEURON output
 Vm1 = readmatrix('vm_partc_d1.2_h0.25.txt')'; % d = 1.2 um
@@ -20,7 +21,7 @@ Vm2 = readmatrix('vm_partd_d12_h0.25.txt')'; % d = 12 um
 
 %% Compartment centers
 dx = L/N;
-x  = -L/2 + dx*((0:N-1) + 0.5); % cm
+x = -L/2 + dx*((0:N-1) + 0.5); % cm
 
 %% Activating function
 Ve = I0 ./ (4*pi*sigma*sqrt(x.^2 + h^2)) * 1e3; % mV
@@ -42,9 +43,9 @@ dV1 = Vmax1 - Vrest;
 dV2 = Vmax2 - Vrest;
 
 fprintf('d = 1.2 um: max Vm = %.4f mV (dVm = %+.4f) at x = %.3f cm\n', Vmax1, dV1, x(imax1));
-fprintf('            min Vm = %.4f mV at x = %.3f cm, f(0)*PW = %.4f mV\n', Vmin1, x(imin1), max(f1)*PW);
+fprintf('min Vm = %.4f mV at x = %.3f cm, f(0)*PW = %.4f mV\n', Vmin1, x(imin1), max(f1)*PW);
 fprintf('d = 12 um:  max Vm = %.4f mV (dVm = %+.4f) at x = %.3f cm\n', Vmax2, dV2, x(imax2));
-fprintf('            min Vm = %.4f mV at x = %.3f cm, f(0)*PW = %.4f mV\n', Vmin2, x(imin2), max(f2)*PW);
+fprintf('min Vm = %.4f mV at x = %.3f cm, f(0)*PW = %.4f mV\n', Vmin2, x(imin2), max(f2)*PW);
 fprintf('Ratio dVm(12)/dVm(1.2) = %.2f\n', dV2/dV1);
 
 %% Plot
