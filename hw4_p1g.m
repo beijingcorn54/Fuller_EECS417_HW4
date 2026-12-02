@@ -1,4 +1,6 @@
 % Problem 1g
+% All variable values were gotten via NEURON results
+
 clear; close all; clc;
 
 %% Parameters
