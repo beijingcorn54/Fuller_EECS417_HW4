@@ -1,5 +1,6 @@
 % Problem 1f
 % Bc matlab is more comfortable than neuron for me to use for graphing
+% All variable values were gotten via NEURON results
 
 clear; close all; clc;
 
