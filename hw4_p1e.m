@@ -1,4 +1,6 @@
 % Problem 1e
+% Bc matlab is more comfortable than neuron for me to use for graphing
+
 clear; close all; clc;
 
 %% Parameters
