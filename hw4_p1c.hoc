@@ -1,21 +1,21 @@
-// Problem 1c-f
+// All NEURON code
 
 load_file("stdrun.hoc")
 
 numcmpt = 1001
-Ltot    = 100000 // axon length (um) = 10 cm
-Ri      = 200 // axial resistivity (ohm*cm)
-Rm      = 20000 // membrane resistance (ohm*cm^2)
-Cmem    = 1 // membrane capacitance (uF/cm^2)
-vrest   = -70 // mV
-sigma   = 0.3 // extracellular conductivity (S/m)
-delay   = 5 // ms
-dur     = 0.1 // ms
+Ltot = 100000 // axon length (um) = 10 cm
+Ri = 200 // axial resistivity (ohm*cm)
+Rm = 20000 // membrane resistance (ohm*cm^2)
+Cmem = 1 // membrane capacitance (uF/cm^2)
+vrest = -70 // mV
+sigma = 0.3 // extracellular conductivity (S/m)
+delay = 5 // ms
+dur = 0.1 // ms
 
-dt           = 0.001
+dt = 0.001
 steps_per_ms = 1000 // keeps dt = 0.001 (default would reset it)
-tstop        = 5.1
-v_init       = vrest
+tstop = 5.1
+v_init = vrest
 
 create axon[numcmpt]
 for i = 0, numcmpt-1 {
